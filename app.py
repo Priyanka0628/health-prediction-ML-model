@@ -5,10 +5,6 @@ from datetime import date
 from sklearn.ensemble import RandomForestClassifier
 import numpy as np
 
-# =========================
-# ML MODEL
-# =========================
-
 X = np.array([
     [90, 13, 180],
     [95, 14, 170],
@@ -32,10 +28,6 @@ model = RandomForestClassifier(
 
 model.fit(X, y)
 
-# =========================
-# DATABASE
-# =========================
-
 conn = sqlite3.connect(
     "patients.db",
     check_same_thread=False
@@ -58,15 +50,7 @@ CREATE TABLE IF NOT EXISTS patients (
 
 conn.commit()
 
-# =========================
-# UI
-# =========================
-
 st.title("Health Prediction Application")
-
-# =========================
-# CREATE
-# =========================
 
 st.header("Add Patient")
 
@@ -133,7 +117,6 @@ if st.button("Predict"):
     )
 
     # Save Record
-
     c.execute("""
     INSERT INTO patients
     (
@@ -163,10 +146,6 @@ if st.button("Predict"):
         "Patient Record Saved Successfully!"
     )
 
-# =========================
-# READ
-# =========================
-
 st.header("Patient Records")
 
 records = c.execute(
@@ -190,10 +169,6 @@ if records:
     )
 
     st.dataframe(df)
-
-# =========================
-# UPDATE
-# =========================
 
 st.header("Update Patient")
 
@@ -235,8 +210,6 @@ if st.button("Update Patient"):
         st.error("Please enter a valid email address")
         st.stop()
 
-
-
     c.execute("""
     UPDATE patients
     SET
@@ -262,13 +235,6 @@ if st.button("Update Patient"):
         st.success("Patient Updated Successfully!")
     else:
         st.error("Patient ID not found!")
-
-
-  
-
-# =========================
-# DELETE
-# =========================
 
 st.header("Delete Patient")
 
